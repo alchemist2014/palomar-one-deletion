@@ -7,11 +7,16 @@ public import Mathlib
 /-!
 # When one deletion fails for generalized Sidon sets
 
-With `F = A ∩ (s - A)`, `k = |A \ F|` exterior marks, `r_A(s) = g + 1` and every
-positive difference occurring at most `b = 2*g + 1 - k` times, the statements below are
-the Lean part of the paper: the hitting criterion, the mixed pair of deletions, the exact
-optimum at difference cap two, the midpoint theorem, the dichotomy for `b + 1 < 2*k`, and
-the optimal deletion pair criterion for two complementary rows.
+Partial formalization. With `F = A ∩ (s - A)`, `k = |A \ F|` exterior marks, `r_A(s) = g + 1`
+and every positive difference occurring at most `b = 2*g + 1 - k` times, the statements
+below are the Lean part of the paper: the hitting criterion (`criterion`), the mixed pair
+of deletions (`two_suffice`), the exact optimum at difference cap two (`cap_two`), the
+midpoint theorem (`midpoint`), the dichotomy for `b + 1 < 2*k` (`dichotomy`), and the
+optimal deletion pair criterion for two complementary rows (`optimal_pairs`).
+
+Not formalized here: the bound `L <= 3` on other excessive sums, the failure counts, the
+case `L = 3` with `2k - 1 <= b <= 2k + 1`, Theorem 2 (classification at `k = 2`) and
+Theorem 3 (infinite construction and span estimates), which are written arguments.
 -/
 
 namespace SidonReflection

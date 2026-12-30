@@ -2,7 +2,7 @@ version: v0.4
 
 project:
   name: "When one deletion fails for generalized Sidon sets"
-  description: "For a finite integer set A with a sum s having g+1 unordered representations (a diagonal counted once), k marks without a partner at s, and every positive difference occurring at most b = 2g+1-k times, Lean 4 proofs of the hitting criterion for an admissible subset, the fact that deleting one core mark and one exterior mark always suffices, the exact optimum in the whole parent at difference cap two (b = 2), the midpoint theorem (if s/2 is in A one deletion suffices), the dichotomy when b+1 < 2k and one deletion fails, and the optimal deletion pair criterion for two complementary rows. The upper bound of three other excessive sums, the counts of optimal subsets, the rational classification at k = 2, the infinite construction and the span estimates are written arguments with finite checks."
+  description: "Partial formalization. For a finite integer set A with a sum s having g+1 unordered representations (a diagonal counted once), k marks without a partner at s, and every positive difference occurring at most b = 2g+1-k times, Lean 4 proofs of the hitting criterion for an admissible subset, the fact that deleting one core mark and one exterior mark always suffices, the exact optimum in the whole parent at difference cap two (b = 2), the midpoint theorem (if s/2 is in A one deletion suffices), the dichotomy when b+1 < 2k and one deletion fails, and the optimal deletion pair criterion for two complementary rows. Not in Lean: the bound L <= 3 on other excessive sums, the counts of optimal subsets, case (2) with three excessive sums, the rational classification at k = 2 (Theorem 2), and the infinite construction and span estimates (Theorem 3)."
   authors:
     - Jamar Johnson
   responsible_maintainers:
@@ -72,7 +72,7 @@ sources:
     note: "Studies minimum diameters in a different high-multiplicity regime."
 
 status:
-  scope: "Complete proofs of the six listed statements; no sorry in the Solution. The upper bound of three other excessive sums (Theorem 1 beyond the criterion), the counts of optimal subsets, the rational classification of Theorem 2, the infinite construction of Theorem 3 and its span estimates use written arguments with the finite checks of the manuscript."
+  scope: "Partial formalization of the paper. Complete proofs of the six listed statements; no sorry in the Solution. Not in Lean: the bound L <= 3 on other excessive sums, the failure counts of Theorem 1, the packaging of alpha_g(A) = |A| - 2, case (2) of Theorem 1 (L = 3, 2k-1 <= b <= 2k+1; only the lower bound b >= 2k-1 is Lean, as third_forces), the rational classification of Theorem 2, and the infinite construction and span estimates of Theorem 3. These use written arguments with the finite checks of the manuscript."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -128,7 +128,7 @@ automation:
   notes: "One automated system wrote the proof; the author directed the work; the Lean build and the axioms were checked by automated tools."
 
 fidelity:
-  divergences: "None in the statements: the definitions fiber, half and starts are copied verbatim from the source Lean file, and the Challenge statements are those of the six named Solution theorems. The Solution is the source file (Lean 4.33.1, Mathlib 0df444a) ported to Lean 4.37.1 and Mathlib v4.37.1, which needed no change in this file. The manuscript's Theorem 1 also asserts L <= 3 and the counts of largest subsets, which are written arguments; the Lean statements cover the criterion, the two-deletion pair, the cap-two optimum, the midpoint, the b+1 < 2k dichotomy and the optimal pair criterion."
+  divergences: "Partial formalization. The definitions fiber, half and starts are copied verbatim from the source Lean file, and the Challenge statements are those of the six named Solution theorems; no divergence in the statements that are formalized. Divergences from the paper's numbered main theorems: Theorem 1 is not stated as one Lean theorem; its criterion, two-deletion pair, midpoint and cap-two consequences are proved, while L <= 3, the failure counts, the implication alpha_g(A) = |A| - 2, the unrestricted L = 2 case and the L = 3 upper bound b <= 2k+1 are not formalized. The dichotomy covers the L = 2 alternative only under b + 1 < 2k. Theorems 2 and 3 are not formalized. The Solution is the source file (Lean 4.33.1, Mathlib 0df444a) ported to Lean 4.37.1 and Mathlib v4.37.1, which needed no change in this file."
 
 review:
   status: "unchecked"
@@ -168,10 +168,25 @@ alignment:
       module: "Solution"
       status: proved
       note: "Stated for a set whose excessive sums are exactly s, t, u with the complementary split."
-    - source: "Theorem 2 (two) and Theorem 3 (construction): rational classification at k = 2, counts, infinite construction, span bounds"
+    - source: "Theorem 1 (struct), bound and counts: L <= 3, the number of largest subsets retaining all of O is C(f,2) - L C(k+1,2), and there are k f other largest subsets; in a failure alpha_g(A) = |A| - 2"
       lean: ""
       module: ""
       status: not-formalized
-      note: "Written arguments with the finite checks (ranks.py, families.py, weights.py) of the manuscript."
+      note: "Written arguments of the manuscript. Lean has the ingredients (three_rows, tight_two, the pair bounds) but not these statements; third_forces proves only the lower bound 2|A \\ fiber A s| <= b + 1 for three noncentral rows."
+    - source: "Theorem 1 (struct), case 2: L = 3 and 2k - 1 <= b <= 2k + 1"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Only the lower bound b >= 2k - 1 is in Lean (third_forces); the upper bound b <= 2k + 1 is a written argument, and the existence question for k >= 3 stays open."
+    - source: "Theorem 2 (two): complete list of failures at k = 2 up to translation, reflection and scaling; 21 largest subsets of size six, nine retaining both exterior marks"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Rational elimination over Q (ranks.py, ranks.json) and a written argument."
+    - source: "Theorem 3 (construction): for every k >= 2 a failure with b = k + 1, g = k, 3k + 2 marks, alpha_k(A) = 3k and (k+1)(3k+1) largest subsets; 9k - O(sqrt k) <= l(k) <= (13.17 + o(1)) k"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Written construction and renewal-process span bound, with the finite checks families.py and weights.py."
 
 acknowledgements: "The sources credited in the manuscript: the earlier nearly-symmetric paper, the reflection-pair extension paper, the midpoint note, Sárközy-Sós, Forey-Fresán-Kowalski, and Gupta-O'Bryant."
