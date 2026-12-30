@@ -1,0 +1,177 @@
+version: v0.4
+
+project:
+  name: "When one deletion fails for generalized Sidon sets"
+  description: "For a finite integer set A with a sum s having g+1 unordered representations (a diagonal counted once), k marks without a partner at s, and every positive difference occurring at most b = 2g+1-k times, Lean 4 proofs of the hitting criterion for an admissible subset, the fact that deleting one core mark and one exterior mark always suffices, the exact optimum in the whole parent at difference cap two (b = 2), the midpoint theorem (if s/2 is in A one deletion suffices), the dichotomy when b+1 < 2k and one deletion fails, and the optimal deletion pair criterion for two complementary rows. The upper bound of three other excessive sums, the counts of optimal subsets, the rational classification at k = 2, the infinite construction and the span estimates are written arguments with finite checks."
+  authors:
+    - Jamar Johnson
+  responsible_maintainers:
+    - Jamar Johnson
+  license: Apache-2.0
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 11B75
+    - 11B30
+
+sources:
+  - title: "When one deletion fails for generalized Sidon sets"
+    authors:
+      - Jamar Johnson
+    id: https://doi.org/10.5281/zenodo.25786983
+    type: article
+    relationship: formalizes
+    note: "The author's manuscript (December 12, 2026), held with its Lean 4 file in the OpenProblemLemmas library (folder one_deletion, Zenodo record 10.5281/zenodo.25786983). This repository is the standalone Palomar packaging of that Lean file, with the definitions and the six main Lean statements isolated in Challenge.lean."
+  - title: "Optimal generalized Sidon subsets of nearly symmetric integer sets"
+    authors:
+      - Jamar Johnson
+    id: https://doi.org/10.5281/zenodo.25131730
+    type: paper
+    relationship: background
+    note: "Earlier paper credited in the manuscript: treats a central excess m >= 2 under the same difference hypothesis, proves that m deletions suffice, settles k = 1 also at m = 1, and gives the first example of Theorem 2."
+  - title: "Sidon transversals of reflection pairs with a square-root gain outside the fiber"
+    authors:
+      - Jamar Johnson
+    id: https://doi.org/10.5281/zenodo.25128825
+    type: paper
+    relationship: background
+    note: "Earlier extension theorem from which the one-exterior statement also follows."
+  - title: "One deletion suffices if the midpoint is present"
+    authors:
+      - Jamar Johnson
+    id: https://github.com/alchemist2014/left-to-solve-research/tree/e685f5d4cf77daf03bae3ee85d79c2e72882fd37/additive/near-symmetric-extraction/midpoint
+    type: web post
+    relationship: background
+    note: "Earlier proof note and computation; found both exceptions of Theorem 2 and their reflections through span 18."
+  - title: "On additive representation functions"
+    authors:
+      - A. Sárközy
+      - V. T. Sós
+    id: https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf
+    type: paper
+    relationship: background
+    note: "Problem 6.3 asks the general extraction question for difference multiplicity two without a prescribed center; its sharp asymptotic order remains open."
+  - title: "Sidon sets in algebraic geometry"
+    authors:
+      - A. Forey
+      - J. Fresán
+      - E. Kowalski
+    id: https://people.math.ethz.ch/~kowalski/algebraic-sidon-sets.pdf
+    type: paper
+    relationship: background
+    note: "Section 1 selects one mark per noncentral reflection pair for symmetric Sidon sets."
+  - title: "Optimal diameters of high multiplicity g-Golomb rulers"
+    authors:
+      - A. Gupta
+      - K. O'Bryant
+    id: arXiv:2605.14229
+    type: paper
+    relationship: background
+    note: "Studies minimum diameters in a different high-multiplicity regime."
+
+status:
+  scope: "Complete proofs of the six listed statements; no sorry in the Solution. The upper bound of three other excessive sums (Theorem 1 beyond the criterion), the counts of optimal subsets, the rational classification of Theorem 2, the infinite construction of Theorem 3 and its span estimates use written arguments with the finite checks of the manuscript."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "OneDeletion.criterion"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "OneDeletion.two_suffice"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "OneDeletion.cap_two"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "OneDeletion.midpoint"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "OneDeletion.dichotomy"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "OneDeletion.optimal_pairs"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "OpenAI Codex (GPT-6)"
+      framework: "OpenAI Codex"
+      tool_setup: "OpenAI Codex with Lean 4 and Mathlib; the Lean kernel checked the proofs."
+      notes: "The proofs and their Lean formalization were produced by OpenAI Codex (GPT-6), directed by Jamar Johnson (GitHub alchemist2014), 2026-12-12."
+  notes: "One automated system wrote the proof; the author directed the work; the Lean build and the axioms were checked by automated tools."
+
+fidelity:
+  divergences: "None in the statements: the definitions fiber, half and starts are copied verbatim from the source Lean file, and the Challenge statements are those of the six named Solution theorems. The Solution is the source file (Lean 4.33.1, Mathlib 0df444a) ported to Lean 4.37.1 and Mathlib v4.37.1, which needed no change in this file. The manuscript's Theorem 1 also asserts L <= 3 and the counts of largest subsets, which are written arguments; the Lean statements cover the criterion, the two-deletion pair, the cap-two optimum, the midpoint, the b+1 < 2k dichotomy and the optimal pair criterion."
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "Not yet reviewed by a separate helper or by a human. Challenge.lean and Solution.lean were compiled with Lean 4.37.1 and Mathlib v4.37.1; the kernel accepted the proofs, and the axioms were read from the Solution. No human review was performed."
+
+alignment:
+  namespace: OneDeletion
+  statements:
+    - source: "Theorem 1 (struct), criterion: under (setup), B ⊆ A is admissible iff every sum with more than g representations in A has a representative outside B"
+      lean: "OneDeletion.criterion"
+      module: "Solution"
+      status: proved
+      note: "Stated under b + |A \\ fiber A s| = 2g+1 and (half A s).card = g+1, the tight case of the setup."
+    - source: "Theorem 1 (struct), deletion: deleting one core mark and one exterior mark always works"
+      lean: "OneDeletion.two_suffice"
+      module: "Solution"
+      status: proved
+      note: "Also states that the resulting set has two elements fewer."
+    - source: "Corollary at difference cap two: under (setup) with b = 2, one deletion always suffices; exact optimum"
+      lean: "OneDeletion.cap_two"
+      module: "Solution"
+      status: proved
+      note: "Proves the exact optimum in the whole parent: an attained erasure and no larger admissible subset."
+    - source: "Midpoint theorem: if s/2 is in A, one deletion always suffices"
+      lean: "OneDeletion.midpoint"
+      module: "Solution"
+      status: proved
+      note: "Stated under the tight bound b + |A \\ fiber A s| = 2g+1 and excess g+1."
+    - source: "Theorem 1 (struct), case 1: if one deletion fails with b + 1 < 2k, then k = g, b = k + 1, |A| = 3k + 2, there is no midpoint, and the excessive sums are exactly s, t, u with complementary core supports"
+      lean: "OneDeletion.dichotomy"
+      module: "Solution"
+      status: proved
+      note: "The hypothesis b + 1 < 2 |A \\ fiber A s| excludes the range of case 2 (L = 3); the conclusion is the L = 2 alternative of Theorem 1 with the complementary split."
+    - source: "Theorem 1 (struct), pair count: criterion for an optimal deletion pair when there are two complementary rows"
+      lean: "OneDeletion.optimal_pairs"
+      module: "Solution"
+      status: proved
+      note: "Stated for a set whose excessive sums are exactly s, t, u with the complementary split."
+    - source: "Theorem 2 (two) and Theorem 3 (construction): rational classification at k = 2, counts, infinite construction, span bounds"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Written arguments with the finite checks (ranks.py, families.py, weights.py) of the manuscript."
+
+acknowledgements: "The sources credited in the manuscript: the earlier nearly-symmetric paper, the reflection-pair extension paper, the midpoint note, Sárközy-Sós, Forey-Fresán-Kowalski, and Gupta-O'Bryant."

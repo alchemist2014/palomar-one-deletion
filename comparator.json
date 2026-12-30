@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OneDeletion.criterion",
+    "OneDeletion.two_suffice",
+    "OneDeletion.cap_two",
+    "OneDeletion.midpoint",
+    "OneDeletion.dichotomy",
+    "OneDeletion.optimal_pairs"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
